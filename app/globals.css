@@ -1,0 +1,302 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Charifund-Inspired Color Scheme - Coral/Orange with Teal accents */
+    --background: 30 40% 98%;
+    /* Warm off-white */
+    --foreground: 220 13% 18%;
+    /* Dark charcoal */
+
+    /* Primary - Coral/Orange (Charifund signature) */
+    --brand-primary: 15 90% 58%;
+    /* #F5734A - Coral */
+    --brand-secondary: 175 70% 41%;
+    /* #21B5A1 - Teal */
+    --brand-accent: 45 100% 51%;
+    /* Golden yellow accent */
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 13% 18%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 13% 18%;
+    --primary: 15 90% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 175 70% 41%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 30 20% 96%;
+    --muted-foreground: 220 8% 46%;
+    --accent: 175 70% 41%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 30 15% 90%;
+    --input: 30 15% 90%;
+    --ring: 15 90% 58%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    /* Dark Mode - Coral/Teal */
+    --background: 220 15% 8%;
+    --foreground: 30 20% 96%;
+
+    --brand-primary: 15 90% 55%;
+    --brand-secondary: 175 70% 45%;
+
+    --card: 220 15% 12%;
+    --card-foreground: 30 20% 96%;
+    --popover: 220 15% 12%;
+    --popover-foreground: 30 20% 96%;
+    --primary: 15 90% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 175 70% 45%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 220 12% 16%;
+    --muted-foreground: 220 8% 65%;
+    --accent: 175 70% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 12% 18%;
+    --input: 220 12% 18%;
+    --ring: 15 90% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-muted;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/40 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/60;
+}
+
+/* Selection color - Coral */
+::selection {
+  background-color: hsl(var(--brand-primary) / 0.3);
+  color: hsl(var(--foreground));
+}
+
+/* Parallax layers */
+.parallax-container {
+  position: relative;
+  overflow: hidden;
+  perspective: 1000px;
+}
+
+/* Hero typography */
+.hero-heading {
+  @apply text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight leading-tight;
+}
+
+.hero-subheading {
+  @apply text-lg sm:text-xl md:text-2xl font-medium tracking-wide;
+}
+
+/* Gradient text - Coral to Teal */
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-[#F5734A] to-[#21B5A1];
+}
+
+/* Glassmorphism */
+.glass {
+  @apply bg-white/10 dark:bg-black/10 backdrop-blur-xl border border-white/20 dark:border-white/10;
+}
+
+/* Animated background shapes - Coral/Teal */
+.shape-blob {
+  background: linear-gradient(135deg, hsl(var(--brand-primary) / 0.4), hsl(var(--brand-secondary) / 0.4));
+  filter: blur(60px);
+  border-radius: 50%;
+}
+
+.shape-circle {
+  background: radial-gradient(circle, hsl(var(--brand-secondary) / 0.3), transparent);
+  border-radius: 50%;
+}
+
+/* Enhanced Card styles with shadows - Charifund style */
+.card-interactive {
+  @apply transition-all duration-500 ease-out;
+  box-shadow: 0 4px 20px rgba(245, 115, 74, 0.08);
+}
+
+.card-interactive:hover {
+  @apply -translate-y-2;
+  box-shadow: 0 20px 50px rgba(245, 115, 74, 0.15), 0 10px 25px rgba(33, 181, 161, 0.1);
+}
+
+/* Button styles - Coral primary */
+.btn-primary {
+  @apply bg-gradient-to-r from-[#F5734A] to-[#E85D3A] text-white font-semibold;
+  box-shadow: 0 4px 15px rgba(245, 115, 74, 0.4);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  @apply scale-105;
+  box-shadow: 0 8px 30px rgba(245, 115, 74, 0.5), 0 4px 20px rgba(33, 181, 161, 0.2);
+}
+
+/* Button styles - Teal secondary */
+.btn-secondary {
+  @apply bg-gradient-to-r from-[#21B5A1] to-[#1A9A89] text-white font-semibold;
+  box-shadow: 0 4px 15px rgba(33, 181, 161, 0.4);
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  @apply scale-105;
+  box-shadow: 0 8px 30px rgba(33, 181, 161, 0.5);
+}
+
+/* Hover lift effect */
+.hover-lift {
+  @apply transition-all duration-300 ease-out;
+}
+
+.hover-lift:hover {
+  @apply -translate-y-2;
+  box-shadow: 0 15px 40px rgba(245, 115, 74, 0.2);
+}
+
+/* Glow effects */
+.hover-glow:hover {
+  box-shadow: 0 0 30px hsl(var(--brand-primary) / 0.4), 0 0 60px hsl(var(--brand-secondary) / 0.2);
+}
+
+/* Input glow on focus - Coral */
+.input-glow:focus {
+  box-shadow: 0 0 0 3px hsl(var(--brand-primary) / 0.2), 0 0 20px hsl(var(--brand-primary) / 0.2);
+}
+
+/* Sticky animations */
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes bounceIn {
+
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+
+  40% {
+    transform: translateY(-20px);
+  }
+
+  60% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-slide-in-right {
+  animation: slideInFromRight 0.5s ease-out forwards;
+}
+
+.animate-bounce-in {
+  animation: bounceIn 0.8s ease-out;
+}
+
+/* Project card image container */
+.project-image-container {
+  @apply relative overflow-hidden rounded-t-xl;
+  height: 200px;
+}
+
+.project-image-container img {
+  @apply w-full h-full object-cover transition-transform duration-500;
+}
+
+.project-image-container:hover img {
+  @apply scale-110;
+}
+
+/* Grid pattern - warm tint */
+.grid-pattern {
+  background-image:
+    linear-gradient(rgba(245, 115, 74, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 115, 74, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Progress bar - Charifund style */
+.progress-bar {
+  @apply h-2 rounded-full overflow-hidden bg-muted;
+}
+
+.progress-bar-fill {
+  @apply h-full rounded-full bg-gradient-to-r from-[#F5734A] to-[#21B5A1];
+  transition: width 1s ease-out;
+}
+
+/* Badge styles */
+.badge-coral {
+  @apply bg-[#F5734A]/10 text-[#F5734A] border-[#F5734A]/30;
+}
+
+.badge-teal {
+  @apply bg-[#21B5A1]/10 text-[#21B5A1] border-[#21B5A1]/30;
+}
+
+/* Spin slow animation */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+/* Charifund-style decorative elements */
+.decorative-dots {
+  background-image: radial-gradient(circle, hsl(var(--brand-primary) / 0.3) 2px, transparent 2px);
+  background-size: 20px 20px;
+}
+
+/* Wave divider */
+.wave-divider {
+  background: hsl(var(--brand-primary));
+  clip-path: ellipse(70% 100% at 50% 100%);
+}
