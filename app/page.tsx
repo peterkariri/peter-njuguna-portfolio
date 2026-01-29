@@ -202,8 +202,8 @@ export default function Home() {
             <motion.div variants={fadeInUp} className="flex justify-center gap-4">
               {[
                 { icon: Github, href: "https://github.com/peterkariri", label: "GitHub" },
-                { icon: Linkedin, href: "https://linkedin.com/in/peter-njuguna", label: "LinkedIn" },
-                { icon: Mail, href: "mailto:peternjugunaw25@gmail.com", label: "Email" },
+                { icon: Linkedin, href: "https://www.linkedin.com/in/peter-njuguna-04990b240/", label: "LinkedIn" },
+                { icon: Mail, href: "mailto:[EMAIL_ADDRESS]", label: "Email" },
               ].map((social, index) => (
                 <motion.a
                   key={social.label}
